@@ -1,3 +1,4 @@
+extern void itMainDestroyItem(void*);
 #include <ft/fighter.h>
 #include <if/interface.h>
 #include <sc/scene.h>

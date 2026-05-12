@@ -1,6 +1,7 @@
 #ifndef _FTTYPES_H_
 #define _FTTYPES_H_
 
+#include <stddef.h>
 #include <ssb_types.h>
 #include <macros.h>
 // #include <sys/objdisplay.h> // Probably shouldn't be included
@@ -15,7 +16,7 @@
 #include <ft/ftdef.h>
 
 #include <ft/ftcommon.h>
-#include <ft/ftchar.h>
+//#include <ft/ftchar.h>
 
 // Structs
 struct FTSpecialColl
@@ -78,9 +79,9 @@ struct FTMotionDescArray
 
 struct FTFileSize
 {
-    size_t main;
-    size_t mainmotion_largest_anim;
-    size_t submotion_largest_anim;
+    __SIZE_TYPE__ main;
+    __SIZE_TYPE__ mainmotion_largest_anim;
+    __SIZE_TYPE__ submotion_largest_anim;
 };
 
 struct FTData
@@ -94,7 +95,7 @@ struct FTData
     u32 file_special2_id;
     u32 file_special3_id;
     u32 file_special4_id;
-    size_t file_main_size;
+    __SIZE_TYPE__ file_main_size;
     void **p_file_main; // Pointer to character's file?
     void **p_file_mainmotion;
     void **p_file_submotion;
@@ -114,7 +115,7 @@ struct FTData
     FTMotionDescArray *submotion;
     s32 mainmotion_array_count;
     s32 *submotion_array_count;
-    size_t file_anim_size;
+    __SIZE_TYPE__ file_anim_size;
 };
 
 // Accessory part (e.g. Pikachu wizard hat and Jigglypuff bow)
@@ -511,6 +512,8 @@ struct FTStatusDesc
     void (*proc_physics)(GObj*);
     void (*proc_map)(GObj*);
 };
+
+#include <ft/ftchar.h>
 
 struct FTOpeningDesc
 {
@@ -1291,6 +1294,7 @@ struct FTStruct
         FTPikachuPassiveVars    pikachu;
         FTPurinPassiveVars      purin;
         FTNessPassiveVars       ness;
+        FTDededePassiveVars     dedede;
         FTBossPassiveVars       boss;
 
     } passive_vars;
@@ -1311,6 +1315,7 @@ struct FTStruct
         FTKirbyStatusVars       kirby;
         FTPikachuStatusVars     pikachu;
         FTNessStatusVars        ness;
+        FTDededeStatusVars      dedede;
         FTBossStatusVars        boss;
 
     } status_vars;

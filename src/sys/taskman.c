@@ -177,7 +177,7 @@ u32 sSYTaskmanFrameTimeDelta;
 void *sSYTaskmanRdpOutputBuffer; // u64 *?
 
 // 0x8004661C
-size_t sSYTaskmanRdpOutputBufferSize;   // size of sSYTaskmanRdpOutputBuffer
+__SIZE_TYPE__ sSYTaskmanRdpOutputBufferSize;   // size of sSYTaskmanRdpOutputBuffer
 
 // 0x80046620
 sb32 sSYTaskmanIsNoNearClipping;
@@ -261,7 +261,7 @@ void syTaskmanInitGeneralHeap(void *start, u32 size)
 }
 
 // 0x80004980
-void* syTaskmanMalloc(size_t size, u32 align) // alloc_with_alignment
+void* syTaskmanMalloc(__SIZE_TYPE__ size, u32 align) // alloc_with_alignment
 {
 	return syMallocSet(&gSYTaskmanGeneralHeap, size, align);
 }
@@ -335,7 +335,7 @@ void syTaskmanCheckBufferLengths(void)
 }
 
 // 0x80004C5C
-void syTaskmanMakeRdpBufferTask(void *buffer, size_t buffer_size)
+void syTaskmanMakeRdpBufferTask(void *buffer, __SIZE_TYPE__ buffer_size)
 {
 	SYTaskRdpBuffer t;
 
@@ -353,7 +353,7 @@ void syTaskmanMakeRdpBufferTask(void *buffer, size_t buffer_size)
 }
 
 // 0x80004CB4
-void syTaskmanSetRdpOutputBuffer(s32 kind, void *buffer, size_t buffer_size)
+void syTaskmanSetRdpOutputBuffer(s32 kind, void *buffer, __SIZE_TYPE__ buffer_size)
 {
 	dSYTaskmanRdpOutputBufferKind = kind;
 	sSYTaskmanRdpOutputBuffer = buffer;

@@ -205,13 +205,13 @@ void lbRelocLoadAndRelocFile(u32 file_id, void *ram_dst, u32 bytes_num, s32 loc)
     }
 }
 
-size_t lbRelocGetExternBytesNum(u32 file_id)
+__SIZE_TYPE__ lbRelocGetExternBytesNum(u32 file_id)
 {
     u16 *rom_extern_csr;
     u16 *file_id_read;
-    size_t bytes_read;
+    __SIZE_TYPE__ bytes_read;
     u16 *end;
-    size_t compressed_size;
+    __SIZE_TYPE__ compressed_size;
     void *rom_end;
     s32 unused;
     u8 file_ids_buf[16];
@@ -261,7 +261,7 @@ size_t lbRelocGetExternBytesNum(u32 file_id)
 }
 
 // calc space needed to load `id`
-size_t lbRelocGetFileSize(u32 id)
+__SIZE_TYPE__ lbRelocGetFileSize(u32 id)
 {
     u32 file_ids_extern_buf[50];
 
@@ -280,7 +280,7 @@ void* lbRelocGetExternBufferFile(u32 id)
 {
     void *file_alloc;
     void *file;
-    size_t file_size;
+    __SIZE_TYPE__ file_size;
 
     file = lbRelocFindStatusBufferFile(id);
 
@@ -307,7 +307,7 @@ void* lbRelocGetExternHeapFile(u32 id, void *heap)
 
 void* lbRelocGetInternBufferFile(u32 id)
 {
-    size_t file_size;
+    __SIZE_TYPE__ file_size;
     void *file;
     void *file_alloc, *file_alloc_end, *heap_end;
 
@@ -341,7 +341,7 @@ void* lbRelocGetForceExternBufferFile(u32 id)
 {
     void *file_alloc;
     void *file;
-    size_t file_size;
+    __SIZE_TYPE__ file_size;
 
     file = lbRelocFindForceStatusBufferFile(id);
 
@@ -368,7 +368,7 @@ void* lbRelocGetForceExternHeapFile(u32 id, void *heap)
     return lbRelocGetForceExternBufferFile(id);
 }
 
-size_t lbRelocLoadFilesExtern(u32 *ids, u32 len, void **files, void *heap)
+__SIZE_TYPE__ lbRelocLoadFilesExtern(u32 *ids, u32 len, void **files, void *heap)
 {
     sLBRelocExternFileHeap = heap;
 
@@ -383,10 +383,10 @@ size_t lbRelocLoadFilesExtern(u32 *ids, u32 len, void **files, void *heap)
     }
 
     // return the amount allocated
-    return (size_t) ((uintptr_t)sLBRelocExternFileHeap - (uintptr_t)heap);
+    return (__SIZE_TYPE__) ((uintptr_t)sLBRelocExternFileHeap - (uintptr_t)heap);
 }
 
-size_t lbRelocLoadFilesIntern(u32 *ids, u32 len, void **files)
+__SIZE_TYPE__ lbRelocLoadFilesIntern(u32 *ids, u32 len, void **files)
 {
     UNUSED s32 pad;
     void *heap = sLBRelocInternBuffer.heap_ptr;
@@ -402,14 +402,14 @@ size_t lbRelocLoadFilesIntern(u32 *ids, u32 len, void **files)
     }
 
     // return the amount allocated
-    return (size_t) ((uintptr_t)sLBRelocInternBuffer.heap_ptr - (uintptr_t)heap);
+    return (__SIZE_TYPE__) ((uintptr_t)sLBRelocInternBuffer.heap_ptr - (uintptr_t)heap);
 }
 
-size_t lbRelocGetAllocSize(u32 *ids, u32 len)
+__SIZE_TYPE__ lbRelocGetAllocSize(u32 *ids, u32 len)
 {
     u32 file_ids[50];
     UNUSED u32 unused;
-    size_t allocated;
+    __SIZE_TYPE__ allocated;
 
     allocated = 0;
 

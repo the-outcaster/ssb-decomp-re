@@ -1,3 +1,4 @@
+extern void ftCommonEscapeSetStatus(void*, int);
 #include <ft/fighter.h>
 #include <wp/weapon.h>
 

@@ -1,3 +1,4 @@
+extern void func_80026738_27338(void*);
 #include <ft/fighter.h>
 #include <sc/scene.h>
 

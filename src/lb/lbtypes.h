@@ -1,3 +1,4 @@
+#include <stddef.h>
 #ifndef _LBTYPES_H_
 #define _LBTYPES_H_
 
@@ -29,11 +30,11 @@ struct LBRelocSetup
     uintptr_t table_addr;        // ROM address
     u32 table_files_num;         // Total number of files in table?
     void *file_heap;         
-    size_t file_heap_size;
+    __SIZE_TYPE__ file_heap_size;
     LBFileNode *status_buffer;
-    size_t status_buffer_size;
+    __SIZE_TYPE__ status_buffer_size;
     LBFileNode *force_status_buffer;
-    size_t force_status_buffer_size;
+    __SIZE_TYPE__ force_status_buffer_size;
 };
 
 struct LBTableEntry

@@ -1,4 +1,9 @@
+extern void syDebugPrintf(const char *fmt, ...);
 #include <ef/effect.h>
+
+#include <sys/develop.h>
+#include <sys/dma.h>
+#include <sc/scene.h>
 
 // // // // // // // // // // // //
 //                               //
@@ -77,7 +82,7 @@ s32 efParticleGetBankID(uintptr_t scripts_lo)
 s32 efParticleGetLoadBankID(uintptr_t scripts_lo, uintptr_t scripts_hi, uintptr_t textures_lo, uintptr_t textures_hi)
 {
     void *script_desc, *texture_desc;
-    size_t script_size, texture_size;
+    __SIZE_TYPE__ script_size, texture_size;
     s32 bank_id;
 
     if (sEFParticleBanksNum > ARRAY_COUNT(sEFParticleScriptBanks))

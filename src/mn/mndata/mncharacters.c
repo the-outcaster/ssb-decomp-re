@@ -2730,6 +2730,6 @@ void mnCharactersStartScene(void)
 	dMNCharactersVideoSetup.zbuffer = SYVIDEO_ZBUFFER_START(320, 240, 0, 10, u16);
 	syVideoInit(&dMNCharactersVideoSetup);
 
-	dMNCharactersTaskmanSetup.scene_setup.arena_size = (size_t) ((uintptr_t)&ovl1_VRAM - (uintptr_t)&ovl33_BSS_END);
+	dMNCharactersTaskmanSetup.scene_setup.arena_size = (__SIZE_TYPE__) ((uintptr_t)&ovl1_VRAM - (uintptr_t)&ovl33_BSS_END);
 	scManagerFuncUpdate(&dMNCharactersTaskmanSetup);
 }

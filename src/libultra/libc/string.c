@@ -1,6 +1,6 @@
 #include <string.h>
 
-void* memcpy(void* s1, const void* s2, size_t n)
+void* memcpy(void* s1, const void* s2, __SIZE_TYPE__ n)
 {
 	char* su1 = (char*)s1;
 	const char* su2 = (const char*)s2;
@@ -12,7 +12,7 @@ void* memcpy(void* s1, const void* s2, size_t n)
 	return (void*)s1;
 }
 
-size_t strlen(const char* s)
+__SIZE_TYPE__ strlen(const char* s)
 {
 	const char* sc = s;
 	while (*sc)

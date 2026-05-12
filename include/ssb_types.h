@@ -1,3 +1,4 @@
+#include <stddef.h>
 #ifndef SSB64_TYPES_H
 #define SSB64_TYPES_H
 

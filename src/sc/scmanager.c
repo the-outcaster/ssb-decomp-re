@@ -1358,7 +1358,7 @@ void scManagerMeterProcDisplay(GObj *gobj)
 	// this needs to be in its own block to match. macro?
 	// could explain the double sync
 	{
-		size_t mem_free = (size_t) ((uintptr_t)gSYTaskmanGeneralHeap.end - (uintptr_t)gSYTaskmanGeneralHeap.ptr);
+		__SIZE_TYPE__ mem_free = (__SIZE_TYPE__) ((uintptr_t)gSYTaskmanGeneralHeap.end - (uintptr_t)gSYTaskmanGeneralHeap.ptr);
 
 		gDPSetFillColor(gSYTaskmanDLHeads[0]++, syVideoGetFillColor(GPACK_RGBA8888(0xFF, 0xFF, 0xFF, 0xFF)));
 		func_800218E0(0x14, 0x14, mem_free, 7, 1);

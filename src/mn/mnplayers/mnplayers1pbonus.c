@@ -2926,6 +2926,6 @@ void mnPlayers1PBonusStartScene(void)
 	dMNPlayers1PBonusVideoSetup.zbuffer = SYVIDEO_ZBUFFER_START(320, 240, 0, 10, u16);
 	syVideoInit(&dMNPlayers1PBonusVideoSetup);
 
-	dMNPlayers1PBonusTaskmanSetup.scene_setup.arena_size = (size_t) ((uintptr_t)&ovl1_VRAM - (uintptr_t)&ovl29_BSS_END);
+	dMNPlayers1PBonusTaskmanSetup.scene_setup.arena_size = (__SIZE_TYPE__) ((uintptr_t)&ovl1_VRAM - (uintptr_t)&ovl29_BSS_END);
 	syTaskmanStartTask(&dMNPlayers1PBonusTaskmanSetup);
 }

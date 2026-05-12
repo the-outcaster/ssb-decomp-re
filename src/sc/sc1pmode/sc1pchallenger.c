@@ -376,6 +376,6 @@ void sc1PChallengerStartScene(void)
     dSC1PChallengerVideoSetup.zbuffer = SYVIDEO_ZBUFFER_START(320, 240, 0, 10, u16);
     syVideoInit(&dSC1PChallengerVideoSetup);
     
-    dSC1PChallengerTaskmanSetup.scene_setup.arena_size = (size_t) ((uintptr_t)&ovl1_VRAM - (uintptr_t)&ovl23_BSS_END);
+    dSC1PChallengerTaskmanSetup.scene_setup.arena_size = (__SIZE_TYPE__) ((uintptr_t)&ovl1_VRAM - (uintptr_t)&ovl23_BSS_END);
     syTaskmanStartTask(&dSC1PChallengerTaskmanSetup);
 }

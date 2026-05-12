@@ -1,3 +1,5 @@
+extern void scManagerRunPrintGObjStatus(void);
+extern void syDebugPrintf(const char*, ...);
 #include <ft/fighter.h>
 #include <wp/weapon.h>
 #include <it/item.h>

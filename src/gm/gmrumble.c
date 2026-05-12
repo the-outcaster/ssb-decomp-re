@@ -1,3 +1,6 @@
+extern void syControllerInitRumble(int);
+extern void syControllerStopRumble(int);
+extern void syControllerStartRumble(int);
 #include <sc/scene.h>
 #include <gm/generic.h>
 

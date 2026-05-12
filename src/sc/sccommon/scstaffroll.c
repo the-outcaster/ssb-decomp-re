@@ -2330,7 +2330,7 @@ void scStaffrollStartScene(void)
 	dSCStaffrollVideoSetup.zbuffer = SYVIDEO_ZBUFFER_START(640, 480, 0, 10, u16);
 	syVideoInit(&dSCStaffrollVideoSetup);
 
-	dSCStaffrollTaskmanSetup.scene_setup.arena_size = (size_t) ((uintptr_t)SYVIDEO_DEFINE_FRAMEBUFFER_ADDR(640, 480, 0, 0, u16, 0) - (uintptr_t)&ovl59_BSS_END);
+	dSCStaffrollTaskmanSetup.scene_setup.arena_size = (__SIZE_TYPE__) ((uintptr_t)SYVIDEO_DEFINE_FRAMEBUFFER_ADDR(640, 480, 0, 0, u16, 0) - (uintptr_t)&ovl59_BSS_END);
 	syTaskmanStartTask(&dSCStaffrollTaskmanSetup);
 
 	fb16 = (u16*) gSYFramebufferSets;

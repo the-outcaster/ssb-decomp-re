@@ -1,3 +1,6 @@
+extern void func_800269C0_275C0(int);
+extern void* efManagerShieldMakeEffect(void*);
+extern int ftCommonLightThrowCheckInterruptGuardOn(void*);
 #include <ft/fighter.h>
 
 // // // // // // // // // // // //

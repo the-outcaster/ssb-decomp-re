@@ -1,3 +1,6 @@
+extern int dFTDededeMotionDescs[];
+extern int dFTDededeSubMotionDescs[];
+extern int dFTDededeSubMotionDescsCount;
 #include <ft/fighter.h>
 #include <ft/motiondesc_offsets.h>
 #include <reloc_data.h>
@@ -108,6 +111,7 @@ FTData dFTKirbyData;
 FTData dFTPikachuData;
 FTData dFTPurinData;
 FTData dFTNessData;
+extern FTData dFTDededeData;
 FTData dFTBossData;
 FTData dFTMMarioData;
 FTData dFTNMarioData;
@@ -7541,3 +7545,39 @@ FTData dFTBossData =
 	&dFTBossSubMotionDescsCount,
 	0x00000000
 };
+
+FTData dFTDededeData =
+{
+	&llDededeMainFileID,         // 4093 - His main state machine/attributes
+	0x00000000,                  // No separate MainMotion file?
+	0x00000000,                  // No separate SubMotion file?
+	&llDededeCharacterFileID,    // 4094 - His 3D Model
+	&llDededeShieldPoseFileID,   // 4156 - Shield pose
+	0x00000000,                  // No Special 1
+	0x00000000,                  // No Special 2
+	0x00000000,                  // No Special 3
+	0x00000000,                  // No Special 4
+	0x00000000,                  // (File Size padding)
+	&gFTDataDededeMain,          // Address to store Main
+	0x00000000,                  // Address to store MainMotion
+	0x00000000,                  // Address to store SubMotion
+	&gFTDataDededeModel,         // Address to store Model
+	0x00000000,                  // Address to store ShieldPose (Ignored or uses Model pointer?)
+	0x00000000,                  // Special 1
+	0x00000000,                  // Special 2
+	0x00000000,                  // Special 3
+	0x00000000,                  // Special 4
+	&gFTDataDededeParticleBankID,// Particles
+	0x00000000,
+	0x00000000,
+	0x00000000,
+	0x00000000,
+	0x00000000,                  // Data offset (You will need to calculate this later)
+	&dFTDededeMotionDescs,       // His motion array (which you need to rename from the DK template)
+	&dFTDededeSubMotionDescs,    // His submotion array
+	0x000000DD,                  // Array count (adjust as needed)
+	&dFTDededeSubMotionDescsCount,
+	0x00000000                   // End of struct padding
+};
+
+s32 dFTDededeDataEnd[3] = { 0, 0, 0 };

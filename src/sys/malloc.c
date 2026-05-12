@@ -9,7 +9,7 @@ void syMallocReset(SYMallocRegion *bp)
     bp->ptr = bp->start;
 }
 
-void* syMallocSet(SYMallocRegion *bp, size_t size, u32 alignment)
+void* syMallocSet(SYMallocRegion *bp, __SIZE_TYPE__ size, u32 alignment)
 {
     u8 *aligned;
     u32 offset;
@@ -32,7 +32,7 @@ void* syMallocSet(SYMallocRegion *bp, size_t size, u32 alignment)
     return (void*) aligned;
 }
 
-void syMallocInit(SYMallocRegion *bp, u32 id, void *start, size_t size)
+void syMallocInit(SYMallocRegion *bp, u32 id, void *start, __SIZE_TYPE__ size)
 {
     bp->id    = id;
     bp->ptr   = start;

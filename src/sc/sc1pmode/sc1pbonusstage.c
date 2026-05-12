@@ -1169,7 +1169,7 @@ void sc1PBonusStageStartScene(void)
 	dSC1PBonusStageVideoSetup.zbuffer = SYVIDEO_ZBUFFER_START(320, 240, 0, 10, u16);
 	syVideoInit(&dSC1PBonusStageVideoSetup);
 
-	dSC1PBonusStageTaskmanSetup.scene_setup.arena_size = (size_t) ((uintptr_t)&gSYFramebufferSets - (uintptr_t)&ovl6_BSS_END);
+	dSC1PBonusStageTaskmanSetup.scene_setup.arena_size = (__SIZE_TYPE__) ((uintptr_t)&gSYFramebufferSets - (uintptr_t)&ovl6_BSS_END);
 	dSC1PBonusStageTaskmanSetup.func_start = sc1PBonusStageFuncStart;
 
 	syTaskmanStartTask(&dSC1PBonusStageTaskmanSetup);

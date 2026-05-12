@@ -1,3 +1,5 @@
+extern void wpBossBulletNormalMakeWeapon(void*, void*);
+extern void wpBossBulletHardMakeWeapon(void*, void*);
 #include <ft/fighter.h>
 
 // // // // // // // // // // // //

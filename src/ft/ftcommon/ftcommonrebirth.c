@@ -1,3 +1,5 @@
+extern void ifCommonPlayerDamageStopBreakAnim(void*);
+extern void ftManagerInitFighter(void*, void*);
 #include <ft/fighter.h>
 #include <sc/scene.h>
 

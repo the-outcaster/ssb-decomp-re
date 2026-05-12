@@ -142,7 +142,7 @@ void gcSetGObjThreadPrevAlloc(GObjThread *gobjthread)
 }
 
 // 0x80007488
-GObjStack* gcGetGObjStackOfSize(size_t size)
+GObjStack* gcGetGObjStackOfSize(__SIZE_TYPE__ size)
 {
 	GObjThreadStack *curr, *prev;
 	GObjStack *ret;
@@ -361,7 +361,7 @@ u64* gcGetGObjProcessThreadStack(GObjProcess *gobjproc)
 }
 
 // 0x800007884
-size_t gcGetGObjProcessThreadStackSize(GObjProcess *gobjproc)
+__SIZE_TYPE__ gcGetGObjProcessThreadStackSize(GObjProcess *gobjproc)
 {
 	if (gobjproc == NULL)
 	{

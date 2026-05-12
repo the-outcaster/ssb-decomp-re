@@ -1,3 +1,4 @@
+extern void syDebugPrintf(const char*, ...);
 #include <ft/fighter.h>
 #include <gr/ground.h>
 #include <wp/weapon.h>

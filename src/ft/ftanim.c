@@ -1,3 +1,4 @@
+extern void gcParseMObjMatAnimJoint(void*);
 #include <ft/fighter.h>
 
 // // // // // // // // // // // //

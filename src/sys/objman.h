@@ -1,3 +1,4 @@
+#include <stddef.h>
 #ifndef _OBJMANAGER_H_
 #define _OBJMANAGER_H_
 
@@ -45,7 +46,7 @@ extern GCScale dGCScaleDefault;
 extern s32 gcGetGObjsActiveNum(void);
 extern GObjThread* gcGetGObjThread(void);
 extern void gcSetGObjThreadPrevAlloc(GObjThread *gobjthread);
-extern GObjStack* gcGetGObjStackOfSize(size_t size);
+extern GObjStack* gcGetGObjStackOfSize(__SIZE_TYPE__ size);
 extern GObjStack* gcGetDefaultGObjStack(void);
 extern void gcEjectGObjStack(GObjStack *node);
 extern GObjProcess* gcGetGObjProcess(void);

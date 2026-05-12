@@ -484,6 +484,6 @@ void mvOpeningClashStartScene(void)
     dMVOpeningClashVideoSetup.zbuffer = SYVIDEO_ZBUFFER_START(320, 240, 0, 10, u16);
     syVideoInit(&dMVOpeningClashVideoSetup);
 
-    dMVOpeningClashTaskmanSetup.scene_setup.arena_size = (size_t) ((uintptr_t)&ovl1_VRAM - (uintptr_t)&ovl49_BSS_END);
+    dMVOpeningClashTaskmanSetup.scene_setup.arena_size = (__SIZE_TYPE__) ((uintptr_t)&ovl1_VRAM - (uintptr_t)&ovl49_BSS_END);
     syTaskmanStartTask(&dMVOpeningClashTaskmanSetup);
 }

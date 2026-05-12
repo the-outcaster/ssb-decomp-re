@@ -96,7 +96,7 @@ LBGenerator *sLBParticleGeneratorsLastProcessed;
 // // // // // // // // // // // //
 
 // 0x800CE040
-s32 lbParticleAllocTransforms(s32 num, size_t size)
+s32 lbParticleAllocTransforms(s32 num, __SIZE_TYPE__ size)
 {
 	LBTransform *xf;
 	s32 i;

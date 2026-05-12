@@ -1,3 +1,4 @@
+#include <stddef.h>
 #ifndef _FTMANAGER_H_
 #define _FTMANAGER_H_
 
@@ -9,7 +10,7 @@ extern u32 gFTManagerPlayersNum;
 extern u16 gFTManagerMotionCount;
 extern u16 gFTManagerStatUpdateCount;
 extern void *gFTManagerCommonFile;
-extern size_t gFTManagerFigatreeHeapSize;
+extern __SIZE_TYPE__ gFTManagerFigatreeHeapSize;
 
 extern FTDesc dFTManagerDefaultFighterDesc;
 extern FTData *dFTManagerDataFiles[/* */];

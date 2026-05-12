@@ -486,7 +486,7 @@ void syDebugFramebufferWriteGlyph(s32 ulx, s32 uly, s32 char_index)
 
 // memcpy and return pointer to end of copy in `dst`
 // `proutSprintf` in libultra
-char* syDebugMemcpyAdvance(char *dst, const char *src, size_t count)
+char* syDebugMemcpyAdvance(char *dst, const char *src, __SIZE_TYPE__ count)
 {
     return (char*)memcpy(dst, src, count) + count;
 }

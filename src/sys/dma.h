@@ -32,17 +32,17 @@ typedef struct SYHuffmanNode
 extern OSPiHandle *gSYDmaRomPiHandle;
 
 extern void syDmaCreateMesgQueue(void);
-extern void syDmaCopy(OSPiHandle *handle, uintptr_t phys_addr, uintptr_t virtual, size_t size, u8 direction);
+extern void syDmaCopy(OSPiHandle *handle, uintptr_t phys_addr, uintptr_t virtual, __SIZE_TYPE__ size, u8 direction);
 extern void syDmaLoadOverlay(struct SYOverlay *ovl);
-extern void syDmaReadRom(uintptr_t rom_src, void *ram_src, size_t size);
-extern void syDmaWriteRom(void *ram_src, uintptr_t rom_dst, size_t size);
+extern void syDmaReadRom(uintptr_t rom_src, void *ram_src, __SIZE_TYPE__ size);
+extern void syDmaWriteRom(void *ram_src, uintptr_t rom_dst, __SIZE_TYPE__ size);
 extern OSPiHandle* syDmaSramPiInit(void);
-extern void syDmaReadSram(uintptr_t rom_src, void *ram_dst, size_t size);
-extern void syDmaWriteSram(void *ram_src, uintptr_t rom_dst, size_t size);
-extern void syDmaDecodeVpk0(u16* data, size_t size, void (*update_stream)(void), u8* out_buf);
-extern void syDmaInitVpk0Stream(uintptr_t dev_addr, void *ram_addr, size_t size);
+extern void syDmaReadSram(uintptr_t rom_src, void *ram_dst, __SIZE_TYPE__ size);
+extern void syDmaWriteSram(void *ram_src, uintptr_t rom_dst, __SIZE_TYPE__ size);
+extern void syDmaDecodeVpk0(u16* data, __SIZE_TYPE__ size, void (*update_stream)(void), u8* out_buf);
+extern void syDmaInitVpk0Stream(uintptr_t dev_addr, void *ram_addr, __SIZE_TYPE__ size);
 extern void syDmaFillVpk0Buf(void);
-extern void syDmaReadVpk0Buf(uintptr_t dev_addr, void *ram_dst, void *ram_addr, size_t size);
+extern void syDmaReadVpk0Buf(uintptr_t dev_addr, void *ram_dst, void *ram_addr, __SIZE_TYPE__ size);
 extern void syDmaReadVpk0(uintptr_t dev_addr, void *ram_dst);
 
 #endif /* SYSTEM_DMA_H */

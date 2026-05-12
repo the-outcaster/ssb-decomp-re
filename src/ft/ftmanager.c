@@ -1,3 +1,4 @@
+extern void syDebugPrintf(const char*, ...);
 #include <ft/fighter.h>
 #include <sc/scene.h>
 #include <sys/develop.h>
@@ -43,7 +44,7 @@ u16 gFTManagerStatUpdateCount;
 void *gFTManagerCommonFile;
 
 // 0x80130D9C
-size_t gFTManagerFigatreeHeapSize;
+__SIZE_TYPE__ gFTManagerFigatreeHeapSize;
 
 // 0x80130DA0
 LBFileNode sFTManagerForceStatusBuffer[7];
@@ -58,8 +59,8 @@ LBFileNode sFTManagerForceStatusBuffer[7];
 void ftManagerSetupFileSize(void)
 {
     s32 i, j;
-    size_t largest_size;
-    size_t current_anim_size;
+    __SIZE_TYPE__ largest_size;
+    __SIZE_TYPE__ current_anim_size;
     FTData *data;
     FTFileSize *file_size;
     LBRelocSetup rl_setup;
@@ -132,12 +133,12 @@ void ftManagerSetupFileSize(void)
 // 0x800D7194
 void ftManagerAllocFighter(u32 data_flags, s32 allocs_num)
 {
-    size_t largest_size;
+    __SIZE_TYPE__ largest_size;
     s32 i;
-    size_t current_size;
+    __SIZE_TYPE__ current_size;
     FTData *data;
     FTFileSize *file_size;
-    size_t heap_size;
+    __SIZE_TYPE__ heap_size;
 
     heap_size = 0;
 

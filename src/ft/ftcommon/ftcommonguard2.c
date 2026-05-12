@@ -1,3 +1,5 @@
+extern void func_800269C0_275C0(int);
+extern void* efManagerShieldMakeEffect(void*);
 #include <ft/fighter.h>
 
 // // // // // // // // // // // //

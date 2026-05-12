@@ -1,3 +1,5 @@
+extern void func_80026738_27338(void*);
+extern void efManagerDamageNormalHeavyMakeEffect(void*, int, int);
 #include <ft/fighter.h>
 #include <wp/weapon.h>
 #include <it/item.h>

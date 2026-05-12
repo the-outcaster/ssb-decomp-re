@@ -32,7 +32,7 @@ OSMesgQueue sSYDmaMesgQueue;
 void *sSYDmaVpkBuffer;
 
 // 0x800450DC
-size_t sSYDmaVpkBufferSize;
+__SIZE_TYPE__ sSYDmaVpkBufferSize;
 
 // 0x800450E0
 uintptr_t sSYDmaVpkDevAddr;
@@ -48,7 +48,7 @@ void syDmaCreateMesgQueue(void)
     osCreateMesgQueue(&sSYDmaMesgQueue, &sSYDmaMesg, OS_MESG_BLOCK);
 }
 
-void syDmaCopy(OSPiHandle *handle, uintptr_t phys, uintptr_t virtual, size_t size, u8 direction)
+void syDmaCopy(OSPiHandle *handle, uintptr_t phys, uintptr_t virtual, __SIZE_TYPE__ size, u8 direction)
 {
     OSIoMesg mesg;
 
@@ -113,12 +113,12 @@ void syDmaLoadOverlay(SYOverlay *ovl)
 }
 
 // 0x80002CA0
-void syDmaReadRom(uintptr_t rom_src, void *ram_dst, size_t size) 
+void syDmaReadRom(uintptr_t rom_src, void *ram_dst, __SIZE_TYPE__ size) 
 {
     syDmaCopy(gSYDmaRomPiHandle, rom_src, (uintptr_t)ram_dst, size, OS_READ);
 }
 
-void syDmaWriteRom(void *ram_src, uintptr_t rom_dst, size_t size) 
+void syDmaWriteRom(void *ram_src, uintptr_t rom_dst, __SIZE_TYPE__ size) 
 {
     syDmaCopy(gSYDmaRomPiHandle, rom_dst, (uintptr_t)ram_src, size, OS_WRITE);
 }
@@ -145,19 +145,19 @@ OSPiHandle* syDmaSramPiInit(void)
 }
 
 // 0x80002DA4
-void syDmaReadSram(uintptr_t rom_src, void *ram_dst, size_t size)
+void syDmaReadSram(uintptr_t rom_src, void *ram_dst, __SIZE_TYPE__ size)
 {
     syDmaCopy(&sSYDmaSramPiHandle, rom_src, (uintptr_t)ram_dst, size, OS_READ);
 }
 
 // 0x80002DE0
-void syDmaWriteSram(void *ram_src, uintptr_t rom_dst, size_t size)
+void syDmaWriteSram(void *ram_src, uintptr_t rom_dst, __SIZE_TYPE__ size)
 {
     syDmaCopy(&sSYDmaSramPiHandle, rom_dst, (uintptr_t)ram_src, size, OS_WRITE);
 }
 
 // 0x80002E18 - vpk0 decoder
-void syDmaDecodeVpk0(u16 *data, size_t size, void (*update_stream)(void), u8 *out_buf)
+void syDmaDecodeVpk0(u16 *data, __SIZE_TYPE__ size, void (*update_stream)(void), u8 *out_buf)
 {
 #define VPK0_UPDATE_STREAM()        \
     if ((uintptr_t) csr >= bound)   \
@@ -388,7 +388,7 @@ void syDmaDecodeVpk0(u16 *data, size_t size, void (*update_stream)(void), u8 *ou
     }
 }
 
-void syDmaInitVpk0Stream(uintptr_t dev_addr, void *ram_addr, size_t size)
+void syDmaInitVpk0Stream(uintptr_t dev_addr, void *ram_addr, __SIZE_TYPE__ size)
 {
     sSYDmaVpkDevAddr = dev_addr;
     sSYDmaVpkBuffer = ram_addr;
@@ -402,7 +402,7 @@ void syDmaFillVpk0Buf(void)
 }
 
 #ifdef REGION_US
-void syDmaReadVpk0Buf(uintptr_t dev_addr, void *ram_dst, void *ram_addr, size_t size)
+void syDmaReadVpk0Buf(uintptr_t dev_addr, void *ram_dst, void *ram_addr, __SIZE_TYPE__ size)
 {
     syDmaInitVpk0Stream(dev_addr, ram_addr, size);
     syDmaDecodeVpk0(ram_addr, size, syDmaFillVpk0Buf, ram_dst);

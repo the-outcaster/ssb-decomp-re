@@ -205,8 +205,8 @@ GObj* lbTransitionMakeTransition(s32 transition_id, u32 id, s32 link, void (*pro
 void lbTransitionSetupTransition(void)
 {
     s32 i, j;
-    size_t current_size;
-    size_t largest_size;
+    __SIZE_TYPE__ current_size;
+    __SIZE_TYPE__ largest_size;
     u32 *heap_pixels, *framebuffer_pixels;
 
     largest_size = 0;

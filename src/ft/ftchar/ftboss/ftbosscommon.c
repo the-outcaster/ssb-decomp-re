@@ -1,3 +1,6 @@
+extern void sc1PGameBossDefeatInitInterface(void*);
+extern void scManagerRunPrintGObjStatus(void);
+extern void syDebugPrintf(const char *fmt, ...);
 #include <ft/fighter.h>
 
 // // // // // // // // // // // //

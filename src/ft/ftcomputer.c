@@ -4507,6 +4507,7 @@ sb32 ftComputerCheckDetectTarget(FTStruct *this_fp, f32 detect_range_base)
         }
     }
     else return FALSE;
+    return FALSE;
 }
 
 // 0x80134000

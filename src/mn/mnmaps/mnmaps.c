@@ -147,7 +147,7 @@ void *sMNMapsModelHeap1;
 // 0x80131B00
 void mnMapsAllocModelHeaps(void)
 {
-	size_t size, max = 0;
+	__SIZE_TYPE__ size, max = 0;
 	s32 i;
 
 	for (i = 0; i < ARRAY_COUNT(dMNMapsFileInfos); i++)
@@ -1714,6 +1714,6 @@ void mnMapsStartScene(void)
 	dMNMapsVideoSetup.zbuffer = SYVIDEO_ZBUFFER_START(320, 240, 0, 10, u16);
 	syVideoInit(&dMNMapsVideoSetup);
 
-	dMNMapsTaskmanSetup.scene_setup.arena_size = (size_t) ((uintptr_t)&ovl1_VRAM - (uintptr_t)&ovl30_BSS_END);
+	dMNMapsTaskmanSetup.scene_setup.arena_size = (__SIZE_TYPE__) ((uintptr_t)&ovl1_VRAM - (uintptr_t)&ovl30_BSS_END);
 	scManagerFuncUpdate(&dMNMapsTaskmanSetup);
 }

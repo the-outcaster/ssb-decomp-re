@@ -1,3 +1,4 @@
+#include <stddef.h>
 #ifndef _OBJTYPES_H_
 #define _OBJTYPES_H_
 
@@ -140,13 +141,13 @@ struct GObjThread
     GObjThread *next;
     OSThread thread;
     u64 *stack;
-    size_t stack_size;
+    __SIZE_TYPE__ stack_size;
 };
 
 struct GObjStack
 {
     GObjStack *next;
-    size_t stack_size;
+    __SIZE_TYPE__ stack_size;
     u64 stack[1];
 }; // size == 0x08 + VLA
 
@@ -155,7 +156,7 @@ struct GObjThreadStack
 {
     GObjThreadStack *next;
     GObjStack *stack;
-    size_t size;
+    __SIZE_TYPE__ size;
 };
 
 struct GObjProcess
@@ -534,7 +535,7 @@ struct GCSetup
     GObjThread *gobjthreads;
     s32 gobjthreads_num;
 
-    size_t gobjthreadstack_size;
+    __SIZE_TYPE__ gobjthreadstack_size;
     GObjStack *gobjthreadstacks;
     u32 gobjthreadstacks_num;
 
@@ -545,7 +546,7 @@ struct GCSetup
 
     GObj *gobjs;
     s32 gobjs_num;
-    size_t gobj_size;
+    __SIZE_TYPE__ gobj_size;
 
     XObj *xobjs;
     s32 xobjs_num;
@@ -560,15 +561,15 @@ struct GCSetup
 
     DObj *dobjs;
     s32 dobjs_num;
-    size_t dobj_size;
+    __SIZE_TYPE__ dobj_size;
 
     SObj *sobjs;
     s32 sobjs_num;
-    size_t sobj_size;
+    __SIZE_TYPE__ sobj_size;
 
     CObj *cameras;
     s32 cobjs_num;
-    size_t cobj_size;
+    __SIZE_TYPE__ cobj_size;
 };
 
 #endif

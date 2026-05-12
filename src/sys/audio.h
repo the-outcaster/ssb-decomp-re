@@ -46,7 +46,7 @@ typedef struct SYAudioPackage
 typedef struct SYAudioSettings
 {
     u8 *heap_base;
-    size_t heap_size;
+    __SIZE_TYPE__ heap_size;
     u16 output_rate;
     u8 pvoices_num_max;
     u8 vvoices_num_max;
@@ -190,7 +190,7 @@ extern void syAudioBnkfPatchBank(ALBank *bank, uintptr_t offset, uintptr_t table
 extern void syAudioBnkfPatchInst(ALInstrument *inst, uintptr_t offset, uintptr_t table);
 extern void syAudioBnkfPatchSound(ALSound *sound, uintptr_t offset, uintptr_t table);
 extern void syAudioBnkfPatchWaveTable(ALWaveTable *wav, uintptr_t offset, uintptr_t table);
-extern void syAudioReadRom(uintptr_t rom, void *vram, size_t size);
+extern void syAudioReadRom(uintptr_t rom, void *vram, __SIZE_TYPE__ size);
 extern s32 syAudioDma(s32 addr, s32 len, void *state);
 extern ALDMAproc syAudioDmaNew(AMDMAState **state);
 extern f32 syAudioDepth2Cents(u8 depth);

@@ -1096,7 +1096,9 @@ typedef enum FTKind
     nFTKindPikachu,
     nFTKindPurin,
     nFTKindNess,
-    nFTKindPlayableEnd = nFTKindNess,
+    nFTKindDedede,
+    //nFTKindPlayableEnd = nFTKindNess,
+    nFTKindPlayableEnd = nFTKindDedede,
 
     nFTKindBoss,
     nFTKindMMario,

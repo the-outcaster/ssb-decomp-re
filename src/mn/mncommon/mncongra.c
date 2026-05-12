@@ -425,7 +425,7 @@ void mnCongraStartScene(void)
 	dMNCongraVideoSetup.zbuffer = SYVIDEO_ZBUFFER_START(320, 240, 0, 10, u16);
 	syVideoInit(&dMNCongraVideoSetup);
 
-	dMNCongraTaskmanSetup.scene_setup.arena_size = (size_t) (SYVIDEO_DEFINE_FRAMEBUFFER_ADDR(320, 230, 0, 10, u32, 0) - (uintptr_t)&ovl57_BSS_END);
+	dMNCongraTaskmanSetup.scene_setup.arena_size = (__SIZE_TYPE__) (SYVIDEO_DEFINE_FRAMEBUFFER_ADDR(320, 230, 0, 10, u32, 0) - (uintptr_t)&ovl57_BSS_END);
 	syTaskmanStartTask(&dMNCongraTaskmanSetup); fb16 = (u16*) gSYFramebufferSets; // WARNING: Newline memes!
 
 	while ((uintptr_t)fb16 < 0x80400000) { *fb16++ = GPACK_RGBA5551(0x00, 0x00, 0x00, 0x01); }

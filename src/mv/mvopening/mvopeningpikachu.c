@@ -579,6 +579,6 @@ void mvOpeningPikachuStartScene(void)
 	dMVOpeningPikachuVideoSetup.zbuffer = SYVIDEO_ZBUFFER_START(320, 240, 0, 10, u16);
 	syVideoInit(&dMVOpeningPikachuVideoSetup);
 
-	dMVOpeningPikachuTaskmanSetup.scene_setup.arena_size = (size_t) ((uintptr_t)&ovl1_VRAM - (uintptr_t)&ovl42_BSS_END);
+	dMVOpeningPikachuTaskmanSetup.scene_setup.arena_size = (__SIZE_TYPE__) ((uintptr_t)&ovl1_VRAM - (uintptr_t)&ovl42_BSS_END);
 	syTaskmanStartTask(&dMVOpeningPikachuTaskmanSetup);
 }

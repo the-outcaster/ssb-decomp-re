@@ -1,3 +1,4 @@
+extern void ifScreenFlashSetColAnimID(int, int);
 #include <ft/fighter.h>
 #include <it/item.h>
 

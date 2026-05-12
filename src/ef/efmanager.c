@@ -1,3 +1,4 @@
+void func_800269C0_275C0(int);
 #include <ef/effect.h>
 #include <ft/fighter.h>
 #include <it/item.h>

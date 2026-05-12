@@ -1,3 +1,5 @@
+extern void func_800269C0_275C0(int);
+extern void func_800269C0_275C0(int);
 #include <ft/fighter.h>
 
 // // // // // // // // // // // //

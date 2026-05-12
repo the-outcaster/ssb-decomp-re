@@ -295,7 +295,7 @@ void _Genld(_Pft* px, char code, u8* p, s16 nsig, s16 xexp) {
 		*p++ = (xexp / 10) + '0', xexp %= 10;
 
 		*p++ = xexp + '0';
-		px->n2 = (size_t)p - ((size_t)px->s + px->n1);
+		px->n2 = (__SIZE_TYPE__)p - ((__SIZE_TYPE__)px->s + px->n1);
 	}
 
 	if ((px->flags & 0x14) == 0x10) {

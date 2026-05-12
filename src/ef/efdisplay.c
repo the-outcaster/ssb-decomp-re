@@ -97,11 +97,21 @@ void efDisplayInitAll(void)
     gcAddGObjDisplay(gobj, efDisplayZPerspAAXLUProcDisplay, 10, GOBJ_PRIORITY_DEFAULT, ~0);
     gobj->camera_mask = COBJ_MASK_DLLINK(4);
 
+    /*
     gEFManagerParticleBankID = efParticleGetLoadBankID
     (
         &lEFCommonParticleScriptBankLo,
         &lEFCommonParticleScriptBankHi,
         &lEFCommonParticleTextureBankLo,
         &lEFCommonParticleTextureBankHi
+    );
+    */
+
+    gEFManagerParticleBankID = efParticleGetLoadBankID
+    (
+        (uintptr_t)&lEFCommonParticleScriptBankLo,
+        (uintptr_t)&lEFCommonParticleScriptBankHi,
+        (uintptr_t)&lEFCommonParticleTextureBankLo,
+        (uintptr_t)&lEFCommonParticleTextureBankHi
     );
 }

@@ -19,7 +19,7 @@ extern void syDebugMeterProcDisplay(GObj *gobj);
 extern GObj* syDebugMakeMeterCamera(s32 link, u32 link_priority, u32 dl_link_priority);
 extern void syDebugFramebufferDrawBlackRectangle(s32 ulx, s32 uly, s32 width, s32 height);
 extern void syDebugFramebufferWriteGlyph(s32 ulx, s32 uly, s32 char_index);
-extern char* syDebugMemcpyAdvance(char *dst, const char *src, size_t count);
+extern char* syDebugMemcpyAdvance(char *dst, const char *src, __SIZE_TYPE__ count);
 extern void syDebugFramebufferPrintf(s32 ulx, s32 ulr, char *fmt, ...);
 extern void syDebugWaitMsec(s32 millisec);
 extern void syDebugFramebufferPrintFloatReg(s32 x, s32 y, s32 reg_id, f32 *fp_reg);

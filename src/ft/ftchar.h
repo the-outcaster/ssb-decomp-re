@@ -18,6 +18,7 @@
 #include <ft/ftchar/ftpikachu/ftpikachu.h>
 #include <ft/ftchar/ftpurin/ftpurin.h>
 #include <ft/ftchar/ftness/ftness.h>
+#include <ft/ftchar/ftdedede/ftdedede.h>
 #include <ft/ftchar/ftboss/ftboss.h>
 #include <ft/ftchar/ftmmario/ftmmario.h>
 #include <ft/ftchar/ftnmario/ftnmario.h>

@@ -3155,7 +3155,7 @@ void ifCommonBattleSetUpdateInterface(void)
 // 0x80114800
 void ifCommonSetMaxNumGObj(void)
 {
-    size_t free_space = (size_t) ((uintptr_t)gSYTaskmanGeneralHeap.end - (uintptr_t)gSYTaskmanGeneralHeap.ptr);
+    __SIZE_TYPE__ free_space = (__SIZE_TYPE__) ((uintptr_t)gSYTaskmanGeneralHeap.end - (uintptr_t)gSYTaskmanGeneralHeap.ptr);
 
     if ((gcGetMaxNumGObj() == -1) && (free_space < 25 * 1024))
     {

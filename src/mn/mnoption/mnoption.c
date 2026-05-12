@@ -1118,6 +1118,6 @@ void mnOptionStartScene(void)
     dMNOptionVideoSetup.zbuffer = SYVIDEO_ZBUFFER_START(320, 240, 0, 10, u16);
     syVideoInit(&dMNOptionVideoSetup);
 
-    dMNOptionTaskmanSetup.scene_setup.arena_size = (size_t) ((uintptr_t)&ovl1_VRAM - (uintptr_t)&ovl60_BSS_END);
+    dMNOptionTaskmanSetup.scene_setup.arena_size = (__SIZE_TYPE__) ((uintptr_t)&ovl1_VRAM - (uintptr_t)&ovl60_BSS_END);
     syTaskmanStartTask(&dMNOptionTaskmanSetup);
 }

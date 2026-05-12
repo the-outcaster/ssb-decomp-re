@@ -92,7 +92,7 @@ u64 sSYSchedulerRdpCache;
 
 s32 sSYSchedulerRdpOutputBufferID;
 u64 *sSYSchedulerRdpOutputBuffer;
-size_t sSYSchedulerRdpOutputBufferSize; // size of sSYSchedulerRdpOutputBuffer
+__SIZE_TYPE__ sSYSchedulerRdpOutputBufferSize; // size of sSYSchedulerRdpOutputBuffer
 OSMesg sSYSchedulerTaskMesgs[8];
 OSMesgQueue gSYSchedulerTaskMesgQueue;
 sb32 scUseCustomSwapBufferFunc;

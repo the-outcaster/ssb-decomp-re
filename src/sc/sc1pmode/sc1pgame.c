@@ -2028,7 +2028,7 @@ void sc1PGameFuncStart(void)
 {
     GObj *fighter_gobj;
     FTData *plns;
-    size_t largest_size;
+    __SIZE_TYPE__ largest_size;
     FTStruct *fp;
     sb32 (*func_sign)(void*);
     void *file;
@@ -2903,7 +2903,7 @@ void sc1PGameStartScene(void)
     dSC1PGameVideoSetup.zbuffer = SYVIDEO_ZBUFFER_START(320, 240, 0, 10, u16);
     syVideoInit(&dSC1PGameVideoSetup);
 
-    dSC1PGameTaskmanSetup.scene_setup.arena_size = (size_t) ((uintptr_t)&gSYFramebufferSets - (uintptr_t)&ovl65_BSS_END);
+    dSC1PGameTaskmanSetup.scene_setup.arena_size = (__SIZE_TYPE__) ((uintptr_t)&gSYFramebufferSets - (uintptr_t)&ovl65_BSS_END);
     dSC1PGameTaskmanSetup.func_start = sc1PGameFuncStart;
     scManagerFuncUpdate(&dSC1PGameTaskmanSetup);
     

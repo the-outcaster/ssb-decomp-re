@@ -1,3 +1,4 @@
+#include <stddef.h>
 #ifndef _LBPARTICLE_H_
 #define _LBPARTICLE_H_
 
@@ -9,7 +10,7 @@ extern u16 gLBParticleStructsUsedNum;
 extern u16 gLBParticleGeneratorsUsedNum;
 extern u16 gLBParticleTransformsUsedNum;
 
-extern s32 lbParticleAllocTransforms(s32 num, size_t size);
+extern s32 lbParticleAllocTransforms(s32 num, __SIZE_TYPE__ size);
 extern LBTransform* lbParticleGetTransform(u8 status, u16 generator_id);
 extern void lbParticleEjectTransform(LBTransform *xf);
 extern LBTransform* lbParticleAddTransformForStruct(LBParticle *pc, u8 status);

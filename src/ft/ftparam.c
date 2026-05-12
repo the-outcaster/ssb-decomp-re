@@ -1,3 +1,7 @@
+extern void ifCommonBattleInitPlacement(void);
+extern void gcParseMObjMatAnimJoint(void*);
+extern void func_80026738_27338(void*);
+extern void syAudioPlayBGM(int, int);
 #include <ft/fighter.h>
 #include <it/item.h>
 #include <sc/scene.h>

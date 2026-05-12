@@ -1414,7 +1414,7 @@ void mvOpeningRoomStartScene(void)
 	dMVOpeningRoomVideoSetup.zbuffer = SYVIDEO_ZBUFFER_START(320, 240, 0, 10, u16);
 	syVideoInit(&dMVOpeningRoomVideoSetup);
 
-	dMVOpeningRoomTaskmanSetup.scene_setup.arena_size = (size_t) ((uintptr_t)&ovl1_VRAM - (uintptr_t)&ovl34_BSS_END);
+	dMVOpeningRoomTaskmanSetup.scene_setup.arena_size = (__SIZE_TYPE__) ((uintptr_t)&ovl1_VRAM - (uintptr_t)&ovl34_BSS_END);
 	scManagerFuncUpdate(&dMVOpeningRoomTaskmanSetup);
 
 	syTaskmanSetFuncSwapBuffer(NULL);

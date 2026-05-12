@@ -282,7 +282,7 @@ void alHeapInit(ALHeap *hp, u8 *base, s32 len)
 // 0x8001E5F4
 void* alHeapDBAlloc(u8 *file, s32 line, ALHeap *hp, s32 num, s32 size)
 {
-    size_t bytes = (num * size + AL_CACHE_ALIGN) & ~AL_CACHE_ALIGN;
+    __SIZE_TYPE__ bytes = (num * size + AL_CACHE_ALIGN) & ~AL_CACHE_ALIGN;
     u8 *ptr = NULL;
 
     if ((hp->cur + bytes) <= (hp->base + hp->len))
@@ -421,7 +421,7 @@ void syAudioBnkfPatchWaveTable(ALWaveTable *wav, uintptr_t offset, uintptr_t tab
 }
 
 // 0x8001E91C
-void syAudioReadRom(uintptr_t rom, void *vram, size_t size)
+void syAudioReadRom(uintptr_t rom, void *vram, __SIZE_TYPE__ size)
 {
     OSIoMesg dmaIoMesg;
 

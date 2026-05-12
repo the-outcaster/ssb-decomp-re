@@ -1,3 +1,4 @@
+#include <stddef.h>
 #ifndef _LBRELOC_H_
 #define _LBRELOC_H_
 
@@ -63,16 +64,16 @@ extern void lbRelocAddStatusBufferFile(u32 id, void *addr);
 extern void lbRelocAddForceStatusBufferFile(u32 id, void *addr);
 extern void lbRelocReadDmaTableEntry(u32 entry_id);
 extern void lbRelocLoadAndRelocFile(u32 id, void *ram_dst, u32 bytes_num, s32 loc);
-extern size_t lbRelocGetExternBytesNum(u32 id);
-extern size_t lbRelocGetFileSize(u32 id);
+extern __SIZE_TYPE__ lbRelocGetExternBytesNum(u32 id);
+extern __SIZE_TYPE__ lbRelocGetFileSize(u32 id);
 extern void* lbRelocGetExternBufferFile(u32 id);
 extern void* lbRelocGetExternHeapFile(u32 id, void *heap);
 extern void* lbRelocGetInternBufferFile(u32 id);
 extern void* lbRelocGetForceExternBufferFile(u32 id);
 extern void* lbRelocGetForceExternHeapFile(u32 id, void *heap);
-extern size_t lbRelocLoadFilesExtern(u32 *ids, u32 len, void **files, void *heap);
-extern size_t lbRelocLoadFilesIntern(u32 *ids, u32 len, void **files);
-extern size_t lbRelocGetAllocSize(u32 *ids, u32 len);
+extern __SIZE_TYPE__ lbRelocLoadFilesExtern(u32 *ids, u32 len, void **files, void *heap);
+extern __SIZE_TYPE__ lbRelocLoadFilesIntern(u32 *ids, u32 len, void **files);
+extern __SIZE_TYPE__ lbRelocGetAllocSize(u32 *ids, u32 len);
 extern void lbRelocInitSetup(LBRelocSetup *setup);
 
 #endif

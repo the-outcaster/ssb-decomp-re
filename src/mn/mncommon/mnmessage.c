@@ -414,7 +414,7 @@ void mnMessageStartScene(void)
     
     syVideoInit(&dMNMessageVideoSetup);
 
-    dMNMessageTaskmanSetup.scene_setup.arena_size = (size_t) ((uintptr_t)&ovl1_VRAM - (uintptr_t)&ovl22_BSS_END);
+    dMNMessageTaskmanSetup.scene_setup.arena_size = (__SIZE_TYPE__) ((uintptr_t)&ovl1_VRAM - (uintptr_t)&ovl22_BSS_END);
 
     for
     (
