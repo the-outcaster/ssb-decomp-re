@@ -4,6 +4,10 @@
 #include <gr/ground.h>
 #include <sc/scene.h>
 
+#ifdef PORT
+extern int port_cheat_level10_active(void);
+#endif
+
 // // // // // // // // // // // //
 //                               //
 //       INITIALIZED DATA        //
@@ -3673,6 +3677,71 @@ void ftComputerUpdateInputs(FTStruct *this_fp)
             com->p_command = p_command;
         }
     }
+#ifdef PORT
+    // lvl 10 cpu
+    if (port_cheat_level10_active() && this_fp->pkind == nFTPlayerKindCom) {
+
+        // 1. Unbreakable Shield
+        this_fp->shield_health = 55;
+
+        // 2. Instant Mash (Grabs, Sleep, DK Cargo)
+        this_fp->breakout_wait = 0;
+
+        // 3. Flawless Teching & Z-Canceling
+        // Pulse Z to hit 100% of techs and automatically Z-Cancel every aerial attack
+        if (this_fp->status_id == nFTCommonStatusDamageFall ||
+            this_fp->status_id == nFTCommonStatusDamageFlyRoll ||
+            this_fp->status_id == nFTCommonStatusDamageFlyTop ||
+            this_fp->status_id == nFTCommonStatusDamageFlyHi ||
+            (this_fp->status_id >= nFTCommonStatusAttackAirStart && this_fp->status_id <= nFTCommonStatusAttackAirEnd)) {
+
+            if ((this_fp->status_total_tics % 2) == 0) {
+                this_fp->input.cp.button_inputs |= this_fp->input.button_mask_z;
+            } else {
+                this_fp->input.cp.button_inputs &= ~this_fp->input.button_mask_z;
+            }
+            }
+
+            // 4. Anti-Staling (Maximum Power)
+            this_fp->motion_count = 0;
+
+            // 5. Capped Hesitation (Aggression without Stuttering)
+            if (this_fp->computer.behavior_change_wait > 10) this_fp->computer.behavior_change_wait = 10;
+            if (this_fp->computer.fighter_follow_wait > 10) this_fp->computer.fighter_follow_wait = 10;
+            if (this_fp->computer.target_find_wait > 10) this_fp->computer.target_find_wait = 10;
+            if (this_fp->computer.walk_stop_wait > 5) this_fp->computer.walk_stop_wait = 5;
+
+            // 6. Eradicate Idle Standing
+            this_fp->computer.is_stop_stand = 1;
+
+        // 7. Advanced Targeting & Recovery Defense
+        if (this_fp->computer.target_gobj != NULL) {
+            FTStruct *target_fp = (FTStruct*)this_fp->computer.target_gobj->user_data.p;
+
+            // Force combo pursuit: If target is in hitstun/tumbling, hunt them down
+            if (target_fp->status_id >= nFTCommonStatusDamageStart &&
+                target_fp->status_id <= nFTCommonStatusDamageEnd) {
+
+                if (this_fp->computer.objective == nFTComputerObjectiveStand ||
+                    this_fp->computer.objective == nFTComputerObjectiveEvade) {
+                    this_fp->computer.objective = nFTComputerObjectiveAttack;
+                    }
+                }
+
+                // Active Recovery Defense: If recovering and the player attacks or jumps out to edgeguard
+                if (this_fp->computer.objective == nFTComputerObjectiveRecover) {
+                    // Check if target is airborne OR doing any attack/special (status >= Attack11)
+                    if (target_fp->ga != 0 || target_fp->status_id >= nFTCommonStatusAttack11) {
+
+                        // Throw out an aerial to swat them away (only if the CPU isn't currently using Up-B)
+                        if (this_fp->status_id < nFTCommonStatusSpecialStart) {
+                            this_fp->input.cp.button_inputs |= this_fp->input.button_mask_a;
+                        }
+                    }
+                }
+        }
+    }
+#endif
 }
 
 // 0x80132564
@@ -7838,6 +7907,11 @@ void ftComputerSetupAll(GObj *fighter_gobj)
     s32 i;
 
     bzero(com, sizeof(*com));
+#ifdef PORT
+    if (port_cheat_level10_active() && fp->pkind == nFTPlayerKindCom) {
+        fp->level = 9;
+    }
+#endif
 
     if (fp->fkind != nFTKindBoss)
     {
