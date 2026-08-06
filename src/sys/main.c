@@ -283,4 +283,9 @@ void syMainLoop(void)
     osCreateThread(&sSYMainThread1, 1, syMainThread1Idle, sSYMainThreadArgBuf, &sSYMainThread1Stack[THREAD1_STACK_SIZE], OS_PRIORITY_APPMAX);
 
     sSYMainThread1Stack[STACK_CANARY_OFFSET] = STACK_CANARY; osStartThread(&sSYMainThread1);
+
+#ifdef PORT
+    extern void port_enhancement_init_randomizer(void);
+    port_enhancement_init_randomizer();
+#endif
 }

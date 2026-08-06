@@ -1,3 +1,4 @@
+#include <stdlib.h> // Required for rand()
 #include <gr/ground.h>
 #include <ft/fighter.h>
 #include <sc/scene.h>
@@ -390,6 +391,10 @@ void sc1PManagerUpdateScene(void)
         while (gSCManagerSceneData.spgame_stage <= nSC1PGameStageCommonEnd)
         {
 #ifdef PORT
+            // randomize the stages
+            extern void port_enhancement_randomize_round_stage(void);
+            port_enhancement_randomize_round_stage();
+
             /* Issue #103/#128: sc1pmanager dispatches scenes (sc1PIntro,
              * sc1PGame, sc1PStageClear, mn1pcontinue, ...) directly via
              * StartScene calls inside this loop, never returning to

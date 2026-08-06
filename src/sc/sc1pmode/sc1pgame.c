@@ -21,6 +21,17 @@ extern void portFixupBitmapArray(void *bitmaps, unsigned int count);
 extern void portFixupSpriteBitmapData(void *sprite, void *bitmaps);
 #endif
 
+#ifdef PORT
+extern int port_enhancement_is_random_opponents_active(void);
+extern unsigned char port_enhancement_get_random_opponent(int index);
+
+// Force the engine to use the generic 1v1 loop architecture (Stage 0)
+// so we bypass the hardcoded Yoshi/Polygon overrides that ignore our custom counts.
+#define STAGE_BEHAVIOR (port_enhancement_is_random_opponents_active() ? 0 : gSCManagerSceneData.spgame_stage)
+#else
+#define STAGE_BEHAVIOR gSCManagerSceneData.spgame_stage
+#endif
+
 // // // // // // // // // // // //
 //                               //
 //       EXTERNAL VARIABLES      //
@@ -847,24 +858,22 @@ void sc1PGameFuncUpdate(void)
 // 0x8018D280
 s32 sc1PGameGetNextFreePlayerPort(s32 player)
 {
-#ifdef PORT
-    /* Co-op: in stock 1P mode every active slot sits on a consecutive port
-     * after .player, so "next port" doubles as "next free port" during
-     * enemy assignment. With P2 on an arbitrary port that breaks — skip
-     * both human ports so enemy setup can never clobber a human slot. The
-     * active-slot walkers use sc1PGameCoopNextActivePort instead. */
-    if (sc1PManagerIsCoopActive())
+    #ifdef PORT
+    /* Fix: Always skip human slots to prevent high enemy counts (Horde mode)
+     * from wrapping around and overwriting players with CPUs. */
+    do
     {
-        do
-        {
-            player = (player == (GMCOMMON_PLAYERS_MAX - 1)) ? 0 : player + 1;
-        }
-        while ((player == gSCManagerSceneData.player) || (player == gSCManagerSceneData.coop_player2));
-
-        return player;
+        player = (player == (GMCOMMON_PLAYERS_MAX - 1)) ? 0 : player + 1;
     }
-#endif
+    while (
+        (player == gSCManagerSceneData.player) ||
+        (sc1PManagerIsCoopActive() && player == gSCManagerSceneData.coop_player2)
+    );
+
+    return player;
+    #else
     return (player == (GMCOMMON_PLAYERS_MAX - 1)) ? 0 : player + 1;
+    #endif
 }
 
 #ifdef PORT
@@ -979,9 +988,37 @@ void func_ovl65_8018D3D0(void)
     return;
 }
 
-// 0x8018D3D8
+// 0x8018D388
 void sc1PGameGetStartPosition(Vec3f *mapobj_pos, s32 mapobj_kind)
 {
+    #ifdef PORT
+    s32 mapobj[10];
+    s32 count = mpCollisionGetMapObjCountKind(mapobj_kind);
+
+    // True Randomizer Fallback: If the stage doesn't have this specific map kind
+    // (e.g., trying to fetch an unauthored Horde spawn point on a small map)
+    if (count == 0)
+    {
+        if (mpCollisionGetMapObjCountKind(nMPMapObjKind1PGameEnemyStart) > 0) {
+            mapobj_kind = nMPMapObjKind1PGameEnemyStart;
+        } else {
+            mapobj_kind = nMPMapObjKind1PGamePlayer;
+        }
+        count = mpCollisionGetMapObjCountKind(mapobj_kind);
+    }
+
+    // Defensive Wrap Check: Ensure we don't index beyond the array count found
+    if (count > ARRAY_COUNT(mapobj)) {
+        count = ARRAY_COUNT(mapobj);
+    }
+
+    mpCollisionGetMapObjIDsKind(mapobj_kind, mapobj);
+
+    // Always fall back to the first available coordinate slot [0] if index constraints fail
+    if (count > 0) {
+        mpCollisionGetMapObjPositionID(mapobj[0], mapobj_pos);
+    }
+    #else
     s32 mapobj;
 
     if (mpCollisionGetMapObjCountKind(mapobj_kind) != 1)
@@ -994,6 +1031,7 @@ void sc1PGameGetStartPosition(Vec3f *mapobj_pos, s32 mapobj_kind)
     }
     mpCollisionGetMapObjIDsKind(mapobj_kind, &mapobj);
     mpCollisionGetMapObjPositionID(mapobj, mapobj_pos);
+    #endif
 }
 
 // 0x8018D45C
@@ -1002,6 +1040,21 @@ void sc1PGameGetRandomStartPosition(Vec3f *mapobj_pos, s32 mapobj_kind)
     s32 mapobj_count = mpCollisionGetMapObjCountKind(mapobj_kind);
     s32 mapobj[10];
 
+    #ifdef PORT
+    if (mapobj_count == 0 || mapobj_count > ARRAY_COUNT(mapobj))
+    {
+        if (mpCollisionGetMapObjCountKind(nMPMapObjKind1PGameEnemyStart) > 0) {
+            mapobj_kind = nMPMapObjKind1PGameEnemyStart;
+        } else {
+            mapobj_kind = nMPMapObjKind1PGamePlayer;
+        }
+        mapobj_count = mpCollisionGetMapObjCountKind(mapobj_kind);
+    }
+
+    if (mapobj_count > ARRAY_COUNT(mapobj)) {
+        mapobj_count = ARRAY_COUNT(mapobj);
+    }
+    #else
     if ((mapobj_count == 0) || (mapobj_count > ARRAY_COUNT(mapobj)))
     {
         while (TRUE)
@@ -1010,8 +1063,12 @@ void sc1PGameGetRandomStartPosition(Vec3f *mapobj_pos, s32 mapobj_kind)
             scManagerRunPrintGObjStatus();
         }
     }
+    #endif
     mpCollisionGetMapObjIDsKind(mapobj_kind, mapobj);
-    mpCollisionGetMapObjPositionID(mapobj[syUtilsRandIntRange(mapobj_count)], mapobj_pos);
+
+    if (mapobj_count > 0) {
+        mpCollisionGetMapObjPositionID(mapobj[syUtilsRandIntRange(mapobj_count)], mapobj_pos);
+    }
 }
 
 // 0x8018D4EC
@@ -1048,6 +1105,32 @@ void sc1PGameSetupStageAll(void)
 {
     SC1PGameStage *stagesetup = &dSC1PGameStageDesc[gSCManagerSceneData.spgame_stage];
     SC1PGameComputer *comsetup = &dSC1PGameComputerDesc[gSCManagerSceneData.spgame_stage];
+
+#ifdef PORT
+    extern int port_enhancement_is_random_opponents_active(void);
+    extern unsigned char port_enhancement_get_random_opponent(int index);
+    extern int port_enhancement_get_random_enemy_count(void);
+    extern unsigned char port_enhancement_get_random_stage(void);
+
+    int stage_behavior = gSCManagerSceneData.spgame_stage;
+
+    if (port_enhancement_is_random_opponents_active()) {
+        // Force the engine to use the generic 1v1 spawn loop, bypassing Yoshi/Zako hardcodes
+        stage_behavior = nSC1PGameStageLink;
+
+        stagesetup->gkind = port_enhancement_get_random_stage();
+        stagesetup->fkind[0] = port_enhancement_get_random_opponent(0);
+        stagesetup->fkind[1] = port_enhancement_get_random_opponent(1);
+
+        int random_count = port_enhancement_get_random_enemy_count();
+        if (random_count > 0) {
+            stagesetup->opponent_count = (u8)random_count;
+        }
+    }
+#else
+    int stage_behavior = gSCManagerSceneData.spgame_stage;
+#endif
+
     s32 player, com;
     u16 flags;
     s32 i;
@@ -1071,7 +1154,7 @@ void sc1PGameSetupStageAll(void)
     }
 #endif
 
-    switch (gSCManagerSceneData.spgame_stage)
+    switch (STAGE_BEHAVIOR)
     {
     case nSC1PGameStageBonus3:
         gSCManagerBattleState->time_limit = 1;
@@ -1159,7 +1242,7 @@ void sc1PGameSetupStageAll(void)
         gSCManager1PGameBattleState.players[gSCManagerSceneData.player].is_single_stockicon = TRUE;
         sSC1PGamePlayerSetups[gSCManagerSceneData.player].mapobj_kind = nMPMapObjKind1PGameChallengerPlayer;
     }
-    switch (gSCManagerSceneData.spgame_stage)
+    switch (STAGE_BEHAVIOR)
     {
     case nSC1PGameStageBoss:
     case nSC1PGameStageBonus3:
@@ -1180,7 +1263,7 @@ void sc1PGameSetupStageAll(void)
 #endif
     player = gSCManagerSceneData.player;
 
-    switch (gSCManagerSceneData.spgame_stage)
+    switch (STAGE_BEHAVIOR)
     {
     case nSC1PGameStageLink:
     case nSC1PGameStageFox:
@@ -1228,6 +1311,13 @@ void sc1PGameSetupStageAll(void)
             player = sc1PGameGetNextFreePlayerPort(player);
 
             sc1PGameSetupEnemyPlayer(stagesetup, comsetup, player, i);
+
+#ifdef PORT
+            // Prevent out-of-bounds crashes on 4-enemy Horde mode by fetching our safe randomized IDs
+            if (port_enhancement_is_random_opponents_active()) {
+                gSCManagerBattleState->players[player].fkind = port_enhancement_get_random_opponent(i);
+            }
+#endif
 
             gSCManagerBattleState->players[player].costume = sc1PGameGetNextFreeCostume(player);
 
@@ -1513,7 +1603,7 @@ void sc1PGameSpawnEnemyTeamNext(GObj *player_gobj)
 
         gSCManagerBattleState->players[player].stock_count = 0;
 
-        switch (gSCManagerSceneData.spgame_stage)
+        switch (STAGE_BEHAVIOR)
         {
         case nSC1PGameStageYoshi:
             gSCManagerBattleState->players[player].costume = sSC1PGameEnemyVariations[sSC1PGameCurrentEnemyVariation];
@@ -1836,7 +1926,7 @@ void sc1PGameWaitStageBossUpdate(void)
 // 0x8018EADC
 void sc1PGameWaitThreadUpdate(GObj *gobj)
 {
-    switch (gSCManagerSceneData.spgame_stage)
+    switch (STAGE_BEHAVIOR)
     {
     case nSC1PGameStageLink:
     case nSC1PGameStageFox:
@@ -1921,7 +2011,7 @@ void sc1PGameTeamStockDisplayProcDisplay(GObj *interface_gobj)
                     {
                         ix = 0, iy++;
                     }
-                    switch (gSCManagerSceneData.spgame_stage)
+                    switch (STAGE_BEHAVIOR)
                     {
                     case nSC1PGameStageYoshi:
 #ifdef PORT
@@ -1963,7 +2053,7 @@ void sc1PGameInitTeamStockDisplay(void)
     Sprite *sprite;
     s32 i;
 
-    switch (gSCManagerSceneData.spgame_stage)
+    switch (STAGE_BEHAVIOR)
     {
     case nSC1PGameStageYoshi:
     case nSC1PGameStageKirby:
@@ -2398,7 +2488,7 @@ void sc1PGameFuncStart(void)
     gmRumbleMakeActor();
     ftPublicMakeActor();
 
-    switch (gSCManagerSceneData.spgame_stage)
+    switch (STAGE_BEHAVIOR)
     {
     case nSC1PGameStageKirby:
         // Need to load PK Fire graphics from Ness' file
@@ -2576,7 +2666,7 @@ void sc1PGameAppendBonusStats(void)
                 goto loop_item_strike;
             }
         }
-        switch (gSCManagerSceneData.spgame_stage)
+        switch (STAGE_BEHAVIOR)
         {
         case nSC1PGameStageYoshi:
         case nSC1PGameStageKirby:
@@ -3254,7 +3344,7 @@ void sc1PGameInitBonusStats(void)
     gSC1PManagerTotalFalls += gSCManagerBattleState->players[gSCManagerSceneData.player].falls;
     gSC1PManagerTotalDamage += gSCManagerBattleState->players[gSCManagerSceneData.player].total_damage_all;
 
-    switch (gSCManagerSceneData.spgame_stage)
+    switch (STAGE_BEHAVIOR)
     {
     case nSC1PGameStageBonus3:
         if ((gSCManagerBattleState->players[gSCManagerSceneData.player].falls == 0) && (gSCManagerSceneData.spgame_time_remain != 0) && (gSCManagerBattleState->players[gSCManagerSceneData.player].total_damage_all == 0))
@@ -3312,3 +3402,61 @@ void sc1PGameStartScene(void)
     func_800266A0_272A0();
     gmRumbleInitPlayers();
 }
+
+// 1P mode randomizer
+#ifdef PORT
+void port_enhancement_set_random_stage(unsigned char gkind) {
+    if (gSCManagerBattleState != NULL) {
+        gSCManagerBattleState->gkind = gkind;
+    }
+}
+
+void port_enhancement_set_random_fighter(int player_slot, unsigned char fkind) {
+    if (gSCManagerBattleState != NULL) {
+        gSCManagerBattleState->players[player_slot].fkind = fkind;
+    }
+}
+
+void port_enhancement_set_horde_variation(int index, unsigned char fkind) {
+    if (index < 30) {
+        sSC1PGameEnemyVariations[index] = fkind;
+    }
+}
+
+int port_enhancement_get_player_pkind(int player_slot) {
+    if (gSCManagerBattleState != NULL) {
+        return gSCManagerBattleState->players[player_slot].pkind;
+    }
+    return 0;
+}
+
+int port_enhancement_get_player_fkind(int player_slot) {
+    if (gSCManagerBattleState != NULL) {
+        return gSCManagerBattleState->players[player_slot].fkind;
+    }
+    return 0;
+}
+
+void port_enhancement_set_stage(unsigned char gkind) {
+    if (gSCManagerBattleState != NULL) {
+        gSCManagerBattleState->gkind = gkind;
+    }
+}
+
+void port_enhancement_set_fighter(int player_slot, unsigned char fkind) {
+    if (gSCManagerBattleState != NULL) {
+        gSCManagerBattleState->players[player_slot].fkind = fkind;
+        gSCManagerBattleState->players[player_slot].pkind = nFTPlayerKindCom;
+    }
+}
+
+void port_enhancement_set_enemy_count(int count) {
+    sSC1PGameEnemyPlayerCount = sSC1PGameEnemyStocksRemaining = sSC1PGameTeamPlayersRemaining = (u8)count;
+}
+
+void port_enhancement_set_is_team(int is_team) {
+    if (gSCManagerBattleState != NULL) {
+        gSCManagerBattleState->is_team_attack = (u8)is_team;
+    }
+}
+#endif
